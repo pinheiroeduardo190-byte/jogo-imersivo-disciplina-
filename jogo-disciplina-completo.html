@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Jogo da Disciplina - Transforme Sua Vida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* FUNDO ANIMADO */
+        .constellation-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, #0a0a2e 0%, #000000 100%);
+        }
+
+        #starsCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* CONTROLES */
+        .sound-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(0, 234, 255, 0.2);
+            border: 2px solid #00eaff;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.8);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(0, 234, 255, 0.8);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(0, 234, 255, 1), 0 0 80px rgba(0, 234, 255, 0.6);
+            }
+        }
+
+        .sound-control:hover {
+            background: rgba(0, 234, 255, 0.4);
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1.5s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LOGO ANIMADO */
+        .logo-container {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .star-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            height: 350px;
+            border: 3px solid rgba(0, 234, 255, 0.4);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+            box-shadow: 0 0 40px rgba(0, 234, 255, 0.3), inset 0 0 40px rgba(0, 234, 255, 0.2);
+        }
+
+        .star-orbit::before {
+            content: '⭐';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            animation: pulse-star 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+        }
+
+        .star-orbit::after {
+            content: '✨';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            animation: pulse-star 2s ease-in-out infinite 1s;
+            filter: drop-shadow(0 0 15px rgba(0, 234, 255, 0.8));
+        }
+
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes pulse-star {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: translateX(-50%) scale(1.3);
+            }
+        }
+
+        /* TÍTULO PRINCIPAL */
+        .game-title {
+            font-size: clamp(45px, 9vw, 90px);
+            font-weight: 900;
+            background: linear-gradient(45deg, #00eaff, #0080ff, #ff00ff, #00eaff);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-flow 4s ease infinite;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 40px rgba(0, 234, 255, 0.8));
+            letter-spacing: 3px;
+        }
+
+        @keyframes gradient-flow {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(18px, 3.5vw, 28px);
+            color: #00eaff;
+            text-shadow: 0 0 25px rgba(0, 234, 255, 0.8);
+            margin-bottom: 40px;
+            animation: glow-text 3s ease-in-out infinite;
+        }
+
+        @keyframes glow-text {
+
+            0%,
+            100% {
+                text-shadow: 0 0 25px rgba(0, 234, 255, 0.8);
+            }
+
+            50% {
+                text-shadow: 0 0 40px rgba(0, 234, 255, 1), 0 0 60px rgba(0, 234, 255, 0.6);
+            }
+        }
+
+        /* CAIXA DE PREÇO */
+        .price-box {
+            background: rgba(0, 20, 40, 0.9);
+            border: 3px solid #00eaff;
+            border-radius: 25px;
+            padding: 40px;
+            margin: 50px auto;
+            max-width: 550px;
+            box-shadow: 0 0 60px rgba(0, 234, 255, 0.5), inset 0 0 40px rgba(0, 234, 255, 0.1);
+            backdrop-filter: blur(15px);
+            animation: float-box 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 234, 255, 0.1), transparent);
+            animation: shine-box 3s linear infinite;
+        }
+
+        @keyframes shine-box {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float-box {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-15px) scale(1.02);
+            }
+        }
+
+        .original-price {
+            font-size: 24px;
+            color: #ff4444;
+            text-decoration: line-through;
+            margin-bottom: 15px;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-2px);
+            }
+
+            75% {
+                transform: translateX(2px);
+            }
+        }
+
+        .current-price {
+            font-size: 56px;
+            font-weight: 900;
+            color: #00ff88;
+            text-shadow: 0 0 40px rgba(0, 255, 136, 1);
+            margin-bottom: 25px;
+            animation: price-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes price-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .limited-offer {
+            background: linear-gradient(45deg, #ff0080, #ff8800, #ff0080);
+            background-size: 200% auto;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 20px;
+            animation: blink-offer 1.5s ease-in-out infinite, gradient-flow 3s ease infinite;
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.6);
+        }
+
+        @keyframes blink-offer {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.05);
+            }
+        }
+
+        .spots-remaining {
+            font-size: 28px;
+            color: #ffaa00;
+            font-weight: bold;
+            animation: urgent-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes urgent-pulse {
+
+            0%,
+            100% {
+                color: #ffaa00;
+            }
+
+            50% {
+                color: #ff0080;
+            }
+        }
+
+        #spotsLeft {
+            font-size: 42px;
+            color: #ff0080;
+            text-shadow: 0 0 30px rgba(255, 0, 128, 1);
+            display: inline-block;
+            animation: number-bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes number-bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* BOTÃO PRINCIPAL GIGANTE */
+        .cta-button {
+            position: relative;
+            background: linear-gradient(45deg, #00ff88, #00eaff, #0080ff);
+            background-size: 200% auto;
+            border: none;
+            color: #000;
+            padding: 30px 70px;
+            font-size: 28px;
+            font-weight: 900;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+            transition: all 0.4s;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.8), 0 10px 40px rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: button-mega-pulse 2s ease-in-out infinite;
+            margin-top: 30px;
+        }
+
+        @keyframes button-mega-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 50px rgba(0, 255, 136, 0.8), 0 10px 40px rgba(0, 0, 0, 0.5);
+            }
+
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 0 80px rgba(0, 255, 136, 1), 0 15px 60px rgba(0, 0, 0, 0.7);
+            }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.12);
+            box-shadow: 0 0 100px rgba(0, 255, 136, 1), 0 20px 80px rgba(0, 0, 0, 0.8);
+            background-position: 100% 50%;
+        }
+
+        .cta-button:active {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .btn-text {
+            position: relative;
+            z-index: 2;
+            display: block;
+        }
+
+        .btn-glow {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            animation: shine-button 2s linear infinite;
+        }
+
+        @keyframes shine-button {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(200%);
+            }
+        }
+
+        /* SEÇÕES */
+        section {
+            padding: 100px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 6vw, 56px);
+            text-align: center;
+            margin-bottom: 70px;
+            background: linear-gradient(45deg, #00eaff, #ff00ff, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-flow 4s ease infinite;
+            filter: drop-shadow(0 0 30px rgba(0, 234, 255, 0.6));
+            letter-spacing: 2px;
+        }
+
+        /* BENEFÍCIOS GRID */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .benefit-card {
+            background: rgba(0, 20, 40, 0.7);
+            border: 3px solid rgba(0, 234, 255, 0.4);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 234, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .benefit-card:hover::before {
+            left: 100%;
+        }
+
+        .benefit-card:hover {
+            border-color: #00eaff;
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 60px rgba(0, 234, 255, 0.6);
+        }
+
+        .benefit-icon {
+            font-size: 72px;
+            margin-bottom: 25px;
+            animation: icon-float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+        }
+
+        @keyframes icon-float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        .benefit-card h3 {
+            font-size: 26px;
+            color: #00eaff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(0, 234, 255, 0.8);
+        }
+
+        .benefit-card p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* TRANSFORMAÇÕES */
+        .transformations {
+            background: rgba(0, 10, 20, 0.6);
+            border-radius: 40px;
+            padding: 100px 40px;
+            margin: 80px 0;
+            border: 3px solid rgba(255, 0, 128, 0.4);
+            box-shadow: 0 0 60px rgba(255, 0, 128, 0.3);
+        }
+
+        .transformation-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(0, 20, 40, 0.8);
+            border-radius: 20px;
+            border: 2px solid rgba(0, 234, 255, 0.3);
+            transition: all 0.4s;
+        }
+
+        .transformation-item:hover {
+            transform: translateX(20px);
+            border-color: #00eaff;
+            box-shadow: 0 0 40px rgba(0, 234, 255, 0.5);
+        }
+
+        .transformation-icon {
+            font-size: 64px;
+            min-width: 80px;
+            animation: icon-spin 4s linear infinite;
+        }
+
+        @keyframes icon-spin {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+        }
+
+        .transformation-content h3 {
+            font-size: 24px;
+            color: #ff00ff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+        }
+
+        .transformation-content p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        /* DEPOIMENTOS */
+        .testimonials {
+            background: rgba(0, 10, 20, 0.5);
+            border-radius: 40px;
+            padding: 100px 40px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            background: rgba(0, 20, 40, 0.9);
+            border: 3px solid rgba(0, 234, 255, 0.4);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 100px;
+            color: rgba(0, 234, 255, 0.2);
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-card:hover {
+            border-color: #00eaff;
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 234, 255, 0.6);
+        }
+
+        .stars {
+            font-size: 28px;
+            margin-bottom: 20px;
+            animation: stars-twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes stars-twinkle {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .testimonial-text {
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-size: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-author {
+            color: #00eaff;
+            font-weight: bold;
+            font-size: 18px;
+            text-shadow: 0 0 10px rgba(0, 234, 255, 0.8);
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(0, 20, 40, 0.7);
+            border: 2px solid rgba(0, 234, 255, 0.4);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: #00eaff;
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.4);
+            transform: translateX(10px);
+        }
+
+        .faq-question {
+            color: #00eaff;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 234, 255, 0.6);
+        }
+
+        .faq-answer {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 10, 20, 0.9);
+            border-top: 3px solid rgba(0, 234, 255, 0.4);
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(0, 20, 40, 0.98);
+            border: 4px solid #00eaff;
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 0 100px rgba(0, 234, 255, 1);
+            animation: modalAppear 0.6s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.7) rotate(-5deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .success-icon {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: rotate 3s linear infinite;
+        }
+
+        .modal-content h2 {
+            color: #00eaff;
+            font-size: 38px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(0, 234, 255, 1);
+        }
+
+        .modal-content p {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .modal-btn {
+            background: linear-gradient(45deg, #00ff88, #00eaff);
+            border: none;
+            color: #000;
+            padding: 20px 50px;
+            font-size: 22px;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            margin-top: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.8);
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(0, 255, 136, 1);
+        }
+
+        /* ADMIN PANEL - PROTEGIDO */
+        .admin-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2000;
+        }
+
+        .admin-toggle {
+            background: rgba(0, 20, 40, 0.95);
+            border: 2px solid #00eaff;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 0 25px rgba(0, 234, 255, 0.6);
+        }
+
+        .admin-toggle:hover {
+            background: rgba(0, 234, 255, 0.3);
+            transform: scale(1.15) rotate(90deg);
+        }
+
+        .admin-content {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            background: rgba(0, 20, 40, 0.98);
+            border: 3px solid #00eaff;
+            border-radius: 20px;
+            padding: 25px;
+            min-width: 350px;
+            box-shadow: 0 0 50px rgba(0, 234, 255, 0.7);
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .admin-content h3 {
+            color: #00eaff;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 20px;
+            text-shadow: 0 0 15px rgba(0, 234, 255, 0.8);
+        }
+
+        .admin-section {
+            margin-bottom: 25px;
+        }
+
+        .admin-section label {
+            color: #00eaff;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .admin-section input,
+        .admin-section textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(0, 234, 255, 0.5);
+            border-radius: 8px;
+            padding: 10px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .admin-section textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .admin-section button {
+            width: 100%;
+            background: rgba(0, 234, 255, 0.2);
+            border: 2px solid #00eaff;
+            border-radius: 8px;
+            padding: 10px;
+            color: #00eaff;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+
+        .admin-section button:hover {
+            background: rgba(0, 234, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 234, 255, 0.5);
+        }
+
+        .danger-btn {
+            background: rgba(255, 68, 68, 0.2) !important;
+            border-color: #ff4444 !important;
+            color: #ff4444 !important;
+        }
+
+        .danger-btn:hover {
+            background: rgba(255, 68, 68, 0.4) !important;
+        }
+
+        .login-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3500;
+        }
+
+        .login-modal.active {
+            display: flex;
+        }
+
+        .login-box {
+            background: rgba(0, 20, 40, 0.98);
+            border: 3px solid #00eaff;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(0, 234, 255, 0.8);
+        }
+
+        .login-box h3 {
+            color: #00eaff;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .login-box input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(0, 234, 255, 0.5);
+            border-radius: 8px;
+            padding: 12px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .login-box button {
+            width: 100%;
+            background: rgba(0, 234, 255, 0.3);
+            border: 2px solid #00eaff;
+            border-radius: 8px;
+            padding: 12px;
+            color: #00eaff;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .login-box button:hover {
+            background: rgba(0, 234, 255, 0.5);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .transformation-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cta-button {
+                padding: 25px 50px;
+                font-size: 22px;
+            }
+        }
+
+        /* MODO PRODUÇÃO - REMOVER ADMIN */
+        body.production-mode .admin-panel {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="constellation-bg">
+        <canvas id="starsCanvas"></canvas>
+    </div>
+
+    <button id="soundToggle" class="sound-control">
+        <span id="soundIcon">🔊</span>
+    </button>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="logo-container">
+                <div class="star-orbit"></div>
+                <h1 class="game-title">JOGO DA DISCIPLINA</h1>
+                <p class="subtitle">🌟 Transforme Sua Vida e Evolua Como as Estrelas do Universo 🌟</p>
+            </div>
+
+            <div class="price-box">
+                <div class="original-price">De R$ <span id="displayOriginalPrice">35,00</span></div>
+                <div class="current-price">Por apenas R$ <span id="displayCurrentPrice">10,00</span></div>
+                <div class="limited-offer">
+                    ⚡ OFERTA RELÂMPAGO: Apenas para os primeiros <span id="displayMaxSpots">100</span> jogadores! ⚡
+                </div>
+                <div class="spots-remaining">
+                    Restam apenas <span id="spotsLeft">100</span> vagas!
+                </div>
+            </div>
+
+            <button class="cta-button" onclick="redirectToCheckout()">
+                <span class="btn-text">🎮 QUERO O JOGO AGORA! 🎮</span>
+                <span class="btn-glow"></span>
+            </button>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <h2 class="section-title">💎 O Que Você Vai Conquistar 💎</h2>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🧠</div>
+                <h3>Reprograme Seu Cérebro</h3>
+                <p>Crie novos circuitos neurais através da repetição de hábitos positivos. Seu cérebro literalmente muda
+                    sua estrutura!</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3>Energia Ilimitada</h3>
+                <p>Sinta-se mais disposto e energizado todos os dias. Disciplina gera energia, não consome!</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <h3>Foco Laser</h3>
+                <p>Desenvolva concentração profunda e elimine distrações. Alcance estado de flow sempre que quiser!</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">💪</div>
+                <h3>Força de Vontade de Aço</h3>
+                <p>Transforme sua força de vontade em um músculo poderoso. Quanto mais usa, mais forte fica!</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🏆</div>
+                <h3>Conquiste Seus Objetivos</h3>
+                <p>Pare de procrastinar e comece a realizar. Cada dia é uma vitória rumo aos seus sonhos!</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">😊</div>
+                <h3>Felicidade Genuína</h3>
+                <p>Sinta orgulho de si mesmo todos os dias. A verdadeira felicidade vem do progresso constante!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="transformations">
+        <h2 class="section-title">🔥 O Que Vai Mudar Na Sua Vida 🔥</h2>
+
+        <div class="transformation-item">
+            <div class="transformation-icon">🌅</div>
+            <div class="transformation-content">
+                <h3>Você Vai Acordar Motivado</h3>
+                <p>Chega de arrastar pela manhã! Você vai pular da cama com propósito e energia, ansioso para conquistar
+                    o dia.</p>
+            </div>
+        </div>
+
+        <div class="transformation-item">
+            <div class="transformation-icon">💼</div>
+            <div class="transformation-content">
+                <h3>Sua Produtividade Vai Explodir</h3>
+                <p>Faça em 2 horas o que antes levava o dia todo. Seu cérebro vai operar em modo turbo!</p>
+            </div>
+        </div>
+
+        <div class="transformation-item">
+            <div class="transformation-icon">🚀</div>
+            <div class="transformation-content">
+                <h3>Seus Resultados Vão Decolar</h3>
+                <p>Seja nos estudos, trabalho ou vida pessoal - você vai ver resultados concretos em semanas!</p>
+            </div>
+        </div>
+
+        <div class="transformation-item">
+            <div class="transformation-icon">🧘</div>
+            <div class="transformation-content">
+                <h3>Paz Mental e Clareza</h3>
+                <p>Elimine a ansiedade e o caos mental. Tenha controle total sobre seus pensamentos e emoções.</p>
+            </div>
+        </div>
+
+        <div class="transformation-item">
+            <div class="transformation-icon">👥</div>
+            <div class="transformation-content">
+                <h3>As Pessoas Vão Notar</h3>
+                <p>Sua família, amigos e colegas vão perguntar: "O que aconteceu com você? Você está diferente!"</p>
+            </div>
+        </div>
+
+        <div class="transformation-item">
+            <div class="transformation-icon">💰</div>
+            <div class="transformation-content">
+                <h3>Mais Oportunidades e Dinheiro</h3>
+                <p>Pessoas disciplinadas atraem sucesso. Novas portas vão se abrir na sua vida!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">⭐ Vidas Transformadas ⭐</h2>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Em 30 dias minha vida mudou completamente! Perdi 8kg, comecei a acordar às
+                    5h e minha produtividade triplicou. Esse jogo é VICIANTE de forma positiva!"</p>
+                <p class="testimonial-author">- Maria Silva, 28 anos</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Finalmente consegui manter uma rotina! O sistema de gamificação me mantém
+                    motivado todos os dias. Já são 90 dias sem falhar um único dia!"</p>
+                <p class="testimonial-author">- João Pedro, 35 anos</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Passei em um concurso público depois de usar o jogo por 6 meses. A
+                    disciplina que desenvolvi foi fundamental para estudar 8h por dia!"</p>
+                <p class="testimonial-author">- Carlos Roberto, 42 anos</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Meu negócio decolou depois que comecei a usar! A organização e foco que
+                    desenvolvi me fizeram faturar 3x mais em 4 meses."</p>
+                <p class="testimonial-author">- Ana Paula, 31 anos</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Sofria de ansiedade e depressão. Esse jogo me deu propósito e estrutura.
+                    Hoje sou outra pessoa, muito mais feliz e realizada!"</p>
+                <p class="testimonial-author">- Lucas Mendes, 26 anos</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Melhor investimento que já fiz! Por R$10 mudei minha vida inteira. Valeu
+                    cada centavo e muito mais!"</p>
+                <p class="testimonial-author">- Fernanda Costa, 29 anos</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2 class="section-title">❓ Perguntas Frequentes ❓</h2>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">🎮 Como funciona o jogo?</div>
+                <div class="faq-answer">É uma plataforma gamificada onde você cria hábitos, ganha XP ao completá-los e
+                    evolui seu personagem. É como um RPG da vida real! Você sobe de nível, desbloqueia conquistas e vê
+                    seu progresso em tempo real.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">📱 Funciona no celular?</div>
+                <div class="faq-answer">Sim! Funciona perfeitamente em qualquer dispositivo: celular, tablet ou
+                    computador. Basta ter um navegador moderno. Você pode jogar em qualquer lugar, a qualquer hora!
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🌐 Preciso de internet?</div>
+                <div class="faq-answer">Não! O jogo funciona 100% offline. Seu progresso é salvo localmente no seu
+                    dispositivo. Perfeito para jogar em qualquer situação!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">⏰ Quanto tempo por dia preciso dedicar?</div>
+                <div class="faq-answer">Apenas 5-10 minutos por dia para registrar seus hábitos! O jogo é projetado para
+                    ser rápido e eficiente. Você gasta mais tempo fazendo os hábitos do que registrando eles.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">💰 É pagamento único?</div>
+                <div class="faq-answer">SIM! Você paga apenas uma vez e tem acesso vitalício. Sem mensalidades, sem
+                    taxas escondidas. R$10 e o jogo é seu para sempre!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🔒 Como recebo o acesso?</div>
+                <div class="faq-answer">Após a confirmação do pagamento, você receberá um email com o link de acesso
+                    imediato. Em menos de 5 minutos você já estará jogando!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">✅ Tem garantia?</div>
+                <div class="faq-answer">Sim! Garantia incondicional de 7 dias. Se não gostar por qualquer motivo,
+                    devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia!</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="section-title">🚀 Não Perca Esta Oportunidade! 🚀</h2>
+            <p class="subtitle">Apenas <span id="spotsLeft2">100</span> vagas com 71% de desconto!</p>
+
+            <button class="cta-button" onclick="redirectToCheckout()">
+                <span class="btn-text">🎮 SIM! QUERO TRANSFORMAR MINHA VIDA! 🎮</span>
+                <span class="btn-glow"></span>
+            </button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Jogo da Disciplina. Todos os direitos reservados.</p>
+        <p>Transforme sua vida, uma estrela por vez. ⭐</p>
+        <p>Suporte: contato@jogodadisciplina.com</p>
+    </footer>
+
+    <div id="loginModal" class="login-modal">
+        <div class="login-box">
+            <h3>🔐 Acesso Administrativo</h3>
+            <input type="password" id="adminPassword" placeholder="Digite a senha">
+            <button onclick="checkPassword()">Entrar</button>
+            <button onclick="closeLoginModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <button class="admin-toggle" onclick="showLoginModal()">⚙️</button>
+        <div class="admin-content" style="display: none;">
+            <h3>⚙️ Painel Administrativo</h3>
+
+            <div class="admin-section">
+                <label>💰 Preço Atual (R$):</label>
+                <input type="number" id="adminPrice" value="10" min="1" step="0.01">
+                <button onclick="updatePrice()">Atualizar Preço</button>
+            </div>
+
+            <div class="admin-section">
+                <label>💵 Preço Original (R$):</label>
+                <input type="number" id="adminOriginalPrice" value="35" min="1" step="0.01">
+                <button onclick="updateOriginalPrice()">Atualizar</button>
+            </div>
+
+            <div class="admin-section">
+                <label>🎫 Total de Vagas:</label>
+                <input type="number" id="adminMaxSpots" value="100" min="1">
+                <button onclick="updateMaxSpots()">Atualizar Total</button>
+            </div>
+
+            <div class="admin-section">
+                <label>📊 Vagas Restantes:</label>
+                <input type="number" id="adminSpots" value="100" min="0">
+                <button onclick="updateSpots()">Atualizar Restantes</button>
+            </div>
+
+            <div class="admin-section">
+                <label>🔗 Link de Checkout (Mercado Pago, etc):</label>
+                <textarea id="adminCheckoutUrl" placeholder="https://seu-link-de-pagamento.com"></textarea>
+                <button onclick="updateCheckoutUrl()">Atualizar Link</button>
+            </div>
+
+            <div class="admin-section">
+                <label>🎵 URL do Som de Fundo:</label>
+                <input type="text" id="adminSound" placeholder="https://link-do-audio.mp3">
+                <button onclick="updateSound()">Atualizar Som</button>
+            </div>
+
+            <div class="admin-section">
+                <label>🔑 Alterar Senha Admin:</label>
+                <input type="password" id="newAdminPassword" placeholder="Nova senha">
+                <button onclick="updatePassword()">Alterar Senha</button>
+            </div>
+
+            <div class="admin-section">
+                <button onclick="toggleProductionMode()" class="danger-btn">🚀 Ativar Modo Produção</button>
+                <small style="color: #ff4444; display: block; margin-top: 10px;">
+                    ⚠️ Isso vai ESCONDER o painel admin permanentemente!
+                </small>
+            </div>
+
+            <div class="admin-section">
+                <button onclick="resetAll()" class="danger-btn">🔄 Resetar Tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // CONFIGURAÇÕES
+        let config = {
+            price: 10,
+            originalPrice: 35,
+            maxSpots: 100,
+            spotsLeft: 100,
+            checkoutUrl: '',
+            soundUrl: '',
+            adminPassword: 'admin123',
+            productionMode: false
+        };
+
+        function loadConfig() {
+            const saved = localStorage.getItem('gameConfig');
+            if (saved) {
+                config = JSON.parse(saved);
+            }
+
+            if (config.productionMode) {
+                document.body.classList.add('production-mode');
+            }
+
+            updateDisplay();
+        }
+
+        function saveConfig() {
+            localStorage.setItem('gameConfig', JSON.stringify(config));
+        }
+
+        function updateDisplay() {
+            document.getElementById('spotsLeft').textContent = config.spotsLeft;
+            document.getElementById('spotsLeft2').textContent = config.spotsLeft;
+            document.getElementById('displayCurrentPrice').textContent = config.price.toFixed(2);
+            document.getElementById('displayOriginalPrice').textContent = config.originalPrice.toFixed(2);
+            document.getElementById('displayMaxSpots').textContent = config.maxSpots;
+
+            if (config.adminPassword && !config.productionMode) {
+                document.getElementById('adminPanel').style.display = 'block';
+            }
+        }
+
+        // CANVAS DE ESTRELAS
+        const canvas = document.getElementById('starsCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        });
+
+        const stars = [];
+        const numStars = 300;
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random();
+                this.opacityChange = (Math.random() - 0.5) * 0.02;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+
+                this.opacity += this.opacityChange;
+                if (this.opacity <= 0 || this.opacity >= 1) {
+                    this.opacityChange *= -1;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(0, 234, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = 'rgba(0, 234, 255, 0.9)';
+            }
+        }
+
+        function initStars() {
+            stars.length = 0;
+            for (let i = 0; i < numStars; i++) {
+                stars.push(new Star());
+            }
+        }
+
+        function drawConstellations() {
+            for (let i = 0; i < stars.length; i++) {
+                for (let j = i + 1; j < stars.length; j++) {
+                    const dx = stars[i].x - stars[j].x;
+                    const dy = stars[i].y - stars[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.strokeStyle = `rgba(0, 234, 255, ${0.3 * (1 - distance / 150)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(stars[i].x, stars[i].y);
+                        ctx.lineTo(stars[j].x, stars[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawConstellations();
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        initStars();
+        animate();
+
+        // SISTEMA DE SOM
+        const bgMusic = document.getElementById('bgMusic');
+        const soundToggle = document.getElementById('soundToggle');
+        const soundIcon = document.getElementById('soundIcon');
+        let isMusicPlaying = false;
+
+        soundToggle.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                soundIcon.textContent = '🔇';
+                isMusicPlaying = false;
+            } else {
+                if (config.soundUrl) {
+                    bgMusic.src = config.soundUrl;
+                    bgMusic.play().catch(e => console.log('Erro ao tocar música:', e));
+                    soundIcon.textContent = '🔊';
+                    isMusicPlaying = true;
+                } else {
+                    alert('Nenhum som configurado. Use o painel admin para adicionar.');
+                }
+            }
+        });
+
+        // REDIRECIONAMENTO PARA CHECKOUT
+        function redirectToCheckout() {
+            if (config.spotsLeft <= 0) {
+                alert('😢 Desculpe! Todas as vagas foram preenchidas. Entre em contato para lista de espera.');
+                return;
+            }
+
+            if (config.checkoutUrl) {
+                window.location.href = config.checkoutUrl;
+            } else {
+                alert('⚠️ Link de checkout não configurado. Configure no painel admin.');
+            }
+        }
+
+        // SISTEMA DE LOGIN ADMIN
+        function showLoginModal() {
+            if (config.productionMode) {
+                return;
+            }
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('adminPassword').value;
+
+            if (password === config.adminPassword) {
+                closeLoginModal();
+                toggleAdminPanel();
+            } else {
+                alert('❌ Senha incorreta!');
+                document.getElementById('adminPassword').value = '';
+            }
+        }
+
+        function toggleAdminPanel() {
+            const content = document.querySelector('.admin-content');
+            const isVisible = content.style.display === 'block';
+            content.style.display = isVisible ? 'none' : 'block';
+
+            if (!isVisible) {
+                document.getElementById('adminPrice').value = config.price;
+                document.getElementById('adminOriginalPrice').value = config.originalPrice;
+                document.getElementById('adminMaxSpots').value = config.maxSpots;
+                document.getElementById('adminSpots').value = config.spotsLeft;
+                document.getElementById('adminCheckoutUrl').value = config.checkoutUrl;
+                document.getElementById('adminSound').value = config.soundUrl;
+            }
+        }
+
+        // FUNÇÕES ADMIN
+        function updatePrice() {
+            const newPrice = parseFloat(document.getElementById('adminPrice').value);
+            if (newPrice > 0) {
+                config.price = newPrice;
+                saveConfig();
+                updateDisplay();
+                alert('✅ Preço atualizado com sucesso!');
+            }
+        }
+
+        function updateOriginalPrice() {
+            const newPrice = parseFloat(document.getElementById('adminOriginalPrice').value);
+            if (newPrice > 0) {
+                config.originalPrice = newPrice;
+                saveConfig();
+                updateDisplay();
+                alert('✅ Preço original atualizado com sucesso!');
+            }
+        }
+
+        function updateMaxSpots() {
+            const newMax = parseInt(document.getElementById('adminMaxSpots').value);
+            if (newMax > 0) {
+                config.maxSpots = newMax;
+                saveConfig();
+                updateDisplay();
+                alert('✅ Total de vagas atualizado!');
+            }
+        }
+
+        function updateSpots() {
+            const newSpots = parseInt(document.getElementById('adminSpots').value);
+            if (newSpots >= 0) {
+                config.spotsLeft = newSpots;
+                saveConfig();
+                updateDisplay();
+                alert('✅ Vagas restantes atualizadas!');
+            }
+        }
+
+        function updateCheckoutUrl() {
+            const newUrl = document.getElementById('adminCheckoutUrl').value;
+            config.checkoutUrl = newUrl;
+            saveConfig();
+            alert('✅ Link de checkout atualizado! Agora o botão vai redirecionar para: ' + newUrl);
+        }
+
+        function updateSound() {
+            const newUrl = document.getElementById('adminSound').value;
+            config.soundUrl = newUrl;
+            saveConfig();
+
+            if (isMusicPlaying) {
+                bgMusic.src = newUrl;
+                bgMusic.play().catch(e => console.log('Erro ao tocar música:', e));
+            }
+
+            alert('✅ Som atualizado com sucesso!');
+        }
+
+        function updatePassword() {
+            const newPassword = document.getElementById('newAdminPassword').value;
+            if (newPassword && newPassword.length >= 6) {
+                config.adminPassword = newPassword;
+                saveConfig();
+                alert('✅ Senha alterada com sucesso! Anote em um lugar seguro: ' + newPassword);
+                document.getElementById('newAdminPassword').value = '';
+            } else {
+                alert('❌ A senha deve ter pelo menos 6 caracteres!');
+            }
+        }
+
+        function toggleProductionMode() {
+            if (confirm('⚠️ ATENÇÃO! Isso vai ESCONDER o painel admin PERMANENTEMENTE!\n\nVocê só poderá voltar editando o código HTML.\n\nDeseja continuar?')) {
+                if (confirm('Tem CERTEZA ABSOLUTA? Esta ação não pode ser desfeita pelo painel!')) {
+                    config.productionMode = true;
+                    saveConfig();
+                    document.body.classList.add('production-mode');
+                    alert('✅ Modo produção ativado! O painel admin está agora oculto.\n\nPara voltar, edite o HTML e mude "productionMode: true" para "false" no localStorage.');
+                    location.reload();
+                }
+            }
+        }
+
+        function resetAll() {
+            if (confirm('⚠️ Tem certeza que deseja resetar TODAS as configurações?\n\nIsso vai apagar:\n- Preços\n- Vagas\n- Links\n- Som\n- Senha\n\nEsta ação NÃO pode ser desfeita!')) {
+                localStorage.clear();
+                config = {
+                    price: 10,
+                    originalPrice: 35,
+                    maxSpots: 100,
+                    spotsLeft: 100,
+                    checkoutUrl: '',
+                    soundUrl: '',
+                    adminPassword: 'admin123',
+                    productionMode: false
+                };
+                saveConfig();
+                alert('✅ Configurações resetadas!\n\nSenha padrão: admin123');
+                location.reload();
+            }
+        }
+
+        // EFEITOS ESPECIAIS
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.97) {
+                createParticle(e.clientX, e.clientY);
+            }
+        });
+
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            const colors = ['#00eaff', '#ff00ff', '#ffaa00', '#00ff88'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            particle.style.cssText = `
+    position: fixed;
+    left: ${x}px;
+    top: ${y}px;
+    width: 6px;
+    height: 6px;
+    background: ${color};
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 15px ${color};
+  `;
+            document.body.appendChild(particle);
+
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 3 + Math.random() * 4;
+            let vx = Math.cos(angle) * velocity;
+            let vy = Math.sin(angle) * velocity;
+            let opacity = 1;
+
+            function animateParticle() {
+                x += vx;
+                y += vy;
+                opacity -= 0.02;
+
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.opacity = opacity;
+
+                if (opacity > 0) {
+                    requestAnimationFrame(animateParticle);
+                } else {
+                    document.body.removeChild(particle);
+                }
+            }
+
+            animateParticle();
+        }
+
+        // INICIALIZAÇÃO
+        document.addEventListener('DOMContentLoaded', () => {
+            loadConfig();
+
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 1.5s';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // TRACKING
+        function trackPageView() {
+            const views = parseInt(localStorage.getItem('pageViews') || '0') + 1;
+            localStorage.setItem('pageViews', views);
+            console.log(`📊 Total de visualizações: ${views}`);
+        }
+
+        trackPageView();
+
+        // ATALHO ADMIN (Ctrl + Shift + A)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                if (!config.productionMode) {
+                    showLoginModal();
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
